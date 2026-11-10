@@ -1,9 +1,10 @@
 name: Sync Work Calendar
 
 on:
-  schedule:
-    # Denna rad (Cron-format) kör scriptet varje dag kl. 06:00 och 18:00 UTC
-    - cron: '0 6,18 * * *'
+  # PAUSED: schedule disabled. Uncomment to resume.
+  # schedule:
+  #   # Denna rad (Cron-format) kör scriptet varje dag kl. 06:00 och 18:00 UTC
+  #   - cron: '0 6,18 * * *'
   # Manuell "Kör nu"-knapp inne på GitHub
   workflow_dispatch:
 
