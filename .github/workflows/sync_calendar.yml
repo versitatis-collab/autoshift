@@ -1,20 +1,23 @@
 name: Sync Work Calendar
 
 on:
-  # PAUSED: schedule disabled. Uncomment to resume.
-  # schedule:
-  #   # Denna rad (Cron-format) kör scriptet varje dag kl. 06:00 och 18:00 UTC
-  #   - cron: '0 6,18 * * *'
+  schedule:
+    # Denna rad (Cron-format) kör scriptet varje dag kl. 06:00 och 18:00 UTC
+    - cron: '0 6,18 * * *'
   # Manuell "Kör nu"-knapp inne på GitHub
   workflow_dispatch:
 
 jobs:
   sync:
+    # PÅ/AV-KONTAKT: Settings > Secrets and variables > Actions > Variables
+    # Skapa variabeln AUTOSHIFT_ENABLED = off  -> schemalagda körningar pausas.
+    # Ta bort variabeln (eller sätt on) -> körs som vanligt.
+    # Manuell körning (Run workflow) fungerar alltid.
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.AUTOSHIFT_ENABLED != 'off' }}
     runs-on: ubuntu-latest
 
     steps:
-    # Hämta kod från repot
-# Hämta kod från repot (Tvinga den att ta senaste main!)
+    # Hämta kod från repot (Tvinga den att ta senaste main!)
     - name: Checkout repository
       uses: actions/checkout@v4
       with:
@@ -31,6 +34,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
+
     # Skapa credentials.json temporärt från dina GitHub Secrets
     - name: Create credentials.json
       run: echo '${{ secrets.GOOGLE_CREDENTIALS }}' > credentials.json
@@ -39,8 +43,6 @@ jobs:
     - name: Create token.json
       run: echo '${{ secrets.GOOGLE_TOKEN }}' > token.json
 
-
-      
     - name: Run Python script
       env:
         # Här mappar vi dina GitHub Secrets till namnen Python letar efter
